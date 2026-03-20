@@ -9,20 +9,34 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 const compat = new FlatCompat({
   baseDirectory: __dirname,
   recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
 });
 
 export default defineConfig([
   globalIgnores([
     'projects/**/*',
+    'node_modules/**/*',
+    'dist/**/*',
+    'www/**/*',
+    '.angular/**/*',
   ]),
+
   {
+    ...js.configs.recommended,
+  },
+
+  {
+    files: [
+      '**/*.ts',
+    ],
+
     extends: compat.extends(
-      'eslint:recommended',
       'plugin:@typescript-eslint/recommended',
+      'plugin:@angular-eslint/recommended',
+      'plugin:@angular-eslint/template/process-inline-templates',
       'plugin:prettier/recommended',
     ),
 
@@ -33,11 +47,12 @@ export default defineConfig([
 
     languageOptions: {
       parser: tsParser,
-      ecmaVersion: 5,
-      sourceType: 'script',
-
+      ecmaVersion: 'latest',
+      sourceType: 'module',
       parserOptions: {
-        project: './tsconfig.json',
+        project: [
+          './tsconfig.json',
+        ],
       },
     },
 
@@ -52,31 +67,7 @@ export default defineConfig([
       ],
 
       '@typescript-eslint/explicit-function-return-type': 'off',
-    },
-  },
-  {
-    files: [
-      '**/*.ts',
-    ],
 
-    extends: compat.extends(
-      'plugin:@angular-eslint/recommended',
-      'plugin:@angular-eslint/template/process-inline-templates',
-    ),
-
-    languageOptions: {
-      ecmaVersion: 5,
-      sourceType: 'script',
-
-      parserOptions: {
-        project: [
-          'tsconfig.json',
-        ],
-        createDefaultProgram: true,
-      },
-    },
-
-    rules: {
       '@angular-eslint/component-class-suffix': [
         'error',
         {
@@ -106,11 +97,40 @@ export default defineConfig([
       ],
     },
   },
+
   {
     files: [
       '**/*.html',
     ],
+
     extends: compat.extends('plugin:@angular-eslint/template/recommended'),
-    rules: {},
+
+    languageOptions: {
+      parser: (await import('@angular-eslint/template-parser')).default,
+    },
+
+    rules: {
+      // explicitly ensure TS rules never leak here
+      '@typescript-eslint/ban-ts-comment': 'off',
+      '@typescript-eslint/no-unused-vars': 'off',
+    },
+  },
+
+  {
+    files: [
+      'karma.conf.js',
+      '**/*.config.js',
+    ],
+
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'script',
+      globals: {
+        module: 'readonly',
+        require: 'readonly',
+        __dirname: 'readonly',
+        process: 'readonly',
+      },
+    },
   },
 ]);
