@@ -9,8 +9,12 @@ describe('TabsPage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TabsPage],
-      providers: [provideRouter([])]
+      imports: [
+        TabsPage,
+      ],
+      providers: [
+        provideRouter([]),
+      ],
     }).compileComponents();
   });
 
