@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-explore-container',
@@ -6,6 +6,7 @@ import { Component, Input } from '@angular/core';
   styleUrls: [
     './explore-container.component.scss',
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExploreContainerComponent {
   @Input() name?: string;

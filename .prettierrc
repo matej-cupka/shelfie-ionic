@@ -17,6 +17,7 @@
   ],
   "importOrder": [
     "^@angular(/(.*))?$",
+    "^(@ionic|ionicons)(/(.*))?$",
     "<THIRD_PARTY_MODULES>",
     "^[./]"
   ],

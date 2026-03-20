@@ -8,8 +8,8 @@ import {
 
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 
-import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
+import { AppComponent } from './app/views/app/app.component';
 
 bootstrapApplication(AppComponent, {
   providers: [
